@@ -35,7 +35,7 @@ public class Agence {
     private int effectif;
 
     @OneToMany(mappedBy = "agence", fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
-    private Set<Vehicule> Vehicules;
+    private Set<Vehicule> vehicules;
 
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)

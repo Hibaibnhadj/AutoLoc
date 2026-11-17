@@ -2,8 +2,8 @@ package tn.esprit.autoloc.service;
 
 import java.util.List;
 
-public interface IReadGenericService<T, ID> {
+public interface IReadGenericService<T, K> {
 
-    T findById(ID id);
+    T findById(K id);
     List<T> findAll();
 }

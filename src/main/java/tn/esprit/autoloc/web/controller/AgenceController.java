@@ -3,7 +3,7 @@ package tn.esprit.autoloc.web.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
+
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
@@ -37,20 +37,16 @@ public class AgenceController {
     }
 
     @Operation(summary = "Consulter une agence")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Agence trouvée"),
+            @ApiResponse(responseCode = "200", description = "Agence trouvée")
             @ApiResponse(responseCode = "404", description = "Agence introuvable")
-    })
     @GetMapping("{id}")
     public Agence findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         return agenceService.findById(id);
     }
 
     @Operation(summary = "Ajouter une agence")
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Agence créée"),
+            @ApiResponse(responseCode = "201", description = "Agence créée")
             @ApiResponse(responseCode = "400", description = "Données invalides ou identifiant renseigné")
-    })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Agence create(@RequestBody Agence agence) {
@@ -58,11 +54,9 @@ public class AgenceController {
     }
 
     @Operation(summary = "Modifier une agence")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Agence modifiée"),
-            @ApiResponse(responseCode = "404", description = "Agence introuvable"),
+            @ApiResponse(responseCode = "200", description = "Agence modifiée")
+            @ApiResponse(responseCode = "404", description = "Agence introuvable")
             @ApiResponse(responseCode = "400", description = "Données invalides")
-    })
     @PutMapping("{id}")
     public Agence update(@Parameter(description = "Identifiant") @PathVariable Long id,
                          @RequestBody Agence agence) {
@@ -70,10 +64,8 @@ public class AgenceController {
     }
 
     @Operation(summary = "Supprimer une agence")
-    @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "Agence supprimée"),
+            @ApiResponse(responseCode = "204", description = "Agence supprimée")
             @ApiResponse(responseCode = "404", description = "Agence introuvable")
-    })
     @DeleteMapping("{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@Parameter(description = "Identifiant") @PathVariable Long id) {

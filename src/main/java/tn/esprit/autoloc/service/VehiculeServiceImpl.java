@@ -60,7 +60,15 @@ public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> impl
     @Override
     public double calculTarif(Vehicule vehicule, int jours, VehiculeOffre offre) {
         double tarifJour = vehicule.getTarifJournalier().doubleValue();
-        return strategies.get(offre.name()).calculer(tarifJour, jours);
+        return strategies.get(toBeanName(offre)).calculer(tarifJour, jours);   // CHANGE 1
+    }
+
+    private String toBeanName(VehiculeOffre offre) {
+        return switch (offre) {
+            case STANDARD -> "standard";
+            case WEEKEND -> "weekend";
+            case LONGUE_DUREE -> "longueDuree";
+        };
     }
 
     @Override

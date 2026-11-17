@@ -2,7 +2,7 @@ package tn.esprit.autoloc.calcul;
 
 import org.springframework.stereotype.Component;
 
-@Component("LONGUE_DUREE")
+@Component("longueDuree")
 public class LongueDureeOffre implements IOffreStrategy {
     @Override
     public double calculer(double tarifJour, int jours) {

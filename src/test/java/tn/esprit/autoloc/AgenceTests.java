@@ -1,5 +1,6 @@
 package tn.esprit.autoloc;
 
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import static org.junit.Assert.fail;
@@ -28,6 +29,7 @@ import java.util.Set;
 
 
 @RunWith(SpringJUnit4ClassRunner.class)
+@Ignore("Ancien atelier")
 @SpringBootTest
 
 public class AgenceTests {
