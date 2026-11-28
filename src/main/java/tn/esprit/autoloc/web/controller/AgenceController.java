@@ -9,40 +9,42 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.calcul.VehiculeOffre;
-import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.service.IAgenceService;
 import tn.esprit.autoloc.service.ISimulationService;
+import tn.esprit.autoloc.web.dto.AgenceDTO;
+import tn.esprit.autoloc.web.mapper.AgenceMapper;
 
 
 import java.util.List;
 
 @Tag(name = "Agences", description = "Gestion des agences de location")
-@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("agences")
 public class AgenceController {
     private final ISimulationService simulationService;
     private final IAgenceService agenceService;
+    private final AgenceMapper agenceMapper;
 
     public AgenceController(@Qualifier("simulationConsoleDecorator") ISimulationService simulationService,
-                            IAgenceService agenceService) {
+                            IAgenceService agenceService, AgenceMapper agenceMapper) {
         this.simulationService = simulationService;
         this.agenceService = agenceService;
+        this.agenceMapper = agenceMapper;
     }
 
     @Operation(summary = "Lister les agences")
     @ApiResponse(responseCode = "200", description = "Liste des agences")
     @GetMapping
-    public List<Agence> findAll() {
-        return agenceService.findAll();
+    public List<AgenceDTO> findAll() {
+        return agenceMapper.toDTOList(agenceService.findAll());
     }
 
     @Operation(summary = "Consulter une agence")
             @ApiResponse(responseCode = "200", description = "Agence trouvée")
             @ApiResponse(responseCode = "404", description = "Agence introuvable")
     @GetMapping("{id}")
-    public Agence findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
-        return agenceService.findById(id);
+    public AgenceDTO findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
+        return agenceMapper.toDTO(agenceService.findById(id));
     }
 
     @Operation(summary = "Ajouter une agence")
@@ -50,8 +52,8 @@ public class AgenceController {
             @ApiResponse(responseCode = "400", description = "Données invalides ou identifiant renseigné")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Agence create(@RequestBody Agence agence) {
-        return agenceService.create(agence);
+    public AgenceDTO create(@RequestBody AgenceDTO agence) {
+        return agenceMapper.toDTO(agenceService.create(agenceMapper.toEntity(agence)));
     }
 
     @Operation(summary = "Modifier une agence")
@@ -59,9 +61,9 @@ public class AgenceController {
             @ApiResponse(responseCode = "404", description = "Agence introuvable")
             @ApiResponse(responseCode = "400", description = "Données invalides")
     @PutMapping("{id}")
-    public Agence update(@Parameter(description = "Identifiant") @PathVariable Long id,
-                         @RequestBody Agence agence) {
-        return agenceService.update(id, agence);
+    public AgenceDTO update(@Parameter(description = "Identifiant") @PathVariable Long id,
+                            @RequestBody AgenceDTO agence) {
+        return agenceMapper.toDTO(agenceService.update(id, agenceMapper.toEntity(agence)));
     }
 
     @Operation(summary = "Supprimer une agence")
@@ -74,15 +76,14 @@ public class AgenceController {
     }
 
     @PutMapping("{id}/employes")
-    public Agence updateWithEmployes(@PathVariable Long id, @RequestBody Agence agence) {
-        return agenceService.updateWithEmployes(id, agence);
+    public AgenceDTO updateWithEmployes(@PathVariable Long id, @RequestBody AgenceDTO agence) {
+        return agenceMapper.toDTO(agenceService.updateWithEmployes(id, agenceMapper.toEntity(agence)));
     }
 
     @GetMapping("{id}/simulation")
     public String simuler(@PathVariable Long id,
                           @RequestParam int jours,
                           @RequestParam VehiculeOffre offre) {
-        Agence agence = agenceService.findById(id);
-        return simulationService.simuler(agence, jours, offre);
+        return simulationService.simuler(agenceService.findById(id), jours, offre);
     }
 }
