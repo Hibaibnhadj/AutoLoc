@@ -3,6 +3,7 @@ package tn.esprit.autoloc.web.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import jakarta.validation.Valid;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -42,7 +43,7 @@ public class EmployeController {
             @ApiResponse(responseCode = "400", description = "Données invalides ou identifiant renseigné")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public EmployeDTO create(@RequestBody EmployeDTO employe) {
+    public EmployeDTO create(@Valid @RequestBody EmployeDTO employe) {
         return mapper.toDTO(service.create(mapper.toEntity(employe)));
     }
 
@@ -52,7 +53,7 @@ public class EmployeController {
             @ApiResponse(responseCode = "400", description = "Données invalides")
     @PutMapping("{id}")
     public EmployeDTO update(@Parameter(description = "Identifiant") @PathVariable Long id,
-                            @RequestBody EmployeDTO employe) {
+                            @Valid @RequestBody EmployeDTO employe) {
         return mapper.toDTO(service.update(id, mapper.toEntity(employe)));
     }
 

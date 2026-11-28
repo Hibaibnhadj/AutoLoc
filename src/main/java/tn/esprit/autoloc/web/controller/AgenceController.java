@@ -3,6 +3,7 @@ package tn.esprit.autoloc.web.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import jakarta.validation.Valid;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -52,7 +53,7 @@ public class AgenceController {
             @ApiResponse(responseCode = "400", description = "Données invalides ou identifiant renseigné")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public AgenceDTO create(@RequestBody AgenceDTO agence) {
+    public AgenceDTO create(@Valid @RequestBody AgenceDTO agence) {
         return agenceMapper.toDTO(agenceService.create(agenceMapper.toEntity(agence)));
     }
 
@@ -62,7 +63,7 @@ public class AgenceController {
             @ApiResponse(responseCode = "400", description = "Données invalides")
     @PutMapping("{id}")
     public AgenceDTO update(@Parameter(description = "Identifiant") @PathVariable Long id,
-                            @RequestBody AgenceDTO agence) {
+                            @Valid @RequestBody AgenceDTO agence) {
         return agenceMapper.toDTO(agenceService.update(id, agenceMapper.toEntity(agence)));
     }
 
@@ -76,7 +77,7 @@ public class AgenceController {
     }
 
     @PutMapping("{id}/employes")
-    public AgenceDTO updateWithEmployes(@PathVariable Long id, @RequestBody AgenceDTO agence) {
+    public AgenceDTO updateWithEmployes(@PathVariable Long id, @Valid @RequestBody AgenceDTO agence) {
         return agenceMapper.toDTO(agenceService.updateWithEmployes(id, agenceMapper.toEntity(agence)));
     }
 
