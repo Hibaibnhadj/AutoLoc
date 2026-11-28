@@ -8,32 +8,33 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.service.IMaintenanceService;
+import tn.esprit.autoloc.web.dto.MaintenanceDTO;
+import tn.esprit.autoloc.web.mapper.MaintenanceMapper;
 
 import java.util.List;
 
 @Tag(name = "Maintenances", description = "Gestion des maintenances")
-@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("maintenances")
 @RequiredArgsConstructor
 public class MaintenanceController {
     private final IMaintenanceService service;
+    private final MaintenanceMapper mapper;
 
     @Operation(summary = "Lister les maintenances")
     @ApiResponse(responseCode = "200", description = "Liste des maintenances")
     @GetMapping
-    public List<Maintenance> findAll() {
-        return service.findAll();
+    public List<MaintenanceDTO> findAll() {
+        return mapper.toDTOList(service.findAll());
     }
 
     @Operation(summary = "Consulter un(e) maintenance")
             @ApiResponse(responseCode = "200", description = "Maintenance trouvé(e)")
             @ApiResponse(responseCode = "404", description = "Maintenance introuvable")
     @GetMapping("{id}")
-    public Maintenance findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
-        return service.findById(id);
+    public MaintenanceDTO findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
+        return mapper.toDTO(service.findById(id));
     }
 
     @Operation(summary = "Ajouter un(e) maintenance")
@@ -41,8 +42,8 @@ public class MaintenanceController {
             @ApiResponse(responseCode = "400", description = "Données invalides ou identifiant renseigné")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Maintenance create(@RequestBody Maintenance maintenance) {
-        return service.create(maintenance);
+    public MaintenanceDTO create(@RequestBody MaintenanceDTO maintenance) {
+        return mapper.toDTO(service.create(mapper.toEntity(maintenance)));
     }
 
     @Operation(summary = "Modifier un(e) maintenance")
@@ -50,9 +51,9 @@ public class MaintenanceController {
             @ApiResponse(responseCode = "404", description = "Maintenance introuvable")
             @ApiResponse(responseCode = "400", description = "Données invalides")
     @PutMapping("{id}")
-    public Maintenance update(@Parameter(description = "Identifiant") @PathVariable Long id,
-                         @RequestBody Maintenance maintenance) {
-        return service.update(id, maintenance);
+    public MaintenanceDTO update(@Parameter(description = "Identifiant") @PathVariable Long id,
+                                 @RequestBody MaintenanceDTO maintenance) {
+        return mapper.toDTO(service.update(id, mapper.toEntity(maintenance)));
     }
 
     @Operation(summary = "Supprimer un(e) maintenance")

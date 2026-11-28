@@ -8,32 +8,33 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.service.IEmployeService;
+import tn.esprit.autoloc.web.dto.EmployeDTO;
+import tn.esprit.autoloc.web.mapper.EmployeMapper;
 
 import java.util.List;
 
 @Tag(name = "Employes", description = "Gestion des employes")
-@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("employes")
 @RequiredArgsConstructor
 public class EmployeController {
     private final IEmployeService service;
+    private final EmployeMapper mapper;
 
     @Operation(summary = "Lister les employes")
     @ApiResponse(responseCode = "200", description = "Liste des employes")
     @GetMapping
-    public List<Employe> findAll() {
-        return service.findAll();
+    public List<EmployeDTO> findAll() {
+        return mapper.toDTOList(service.findAll());
     }
 
     @Operation(summary = "Consulter un(e) employe")
             @ApiResponse(responseCode = "200", description = "Employe trouvé(e)")
             @ApiResponse(responseCode = "404", description = "Employe introuvable")
     @GetMapping("{id}")
-    public Employe findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
-        return service.findById(id);
+    public EmployeDTO findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
+        return mapper.toDTO(service.findById(id));
     }
 
     @Operation(summary = "Ajouter un(e) employe")
@@ -41,8 +42,8 @@ public class EmployeController {
             @ApiResponse(responseCode = "400", description = "Données invalides ou identifiant renseigné")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Employe create(@RequestBody Employe employe) {
-        return service.create(employe);
+    public EmployeDTO create(@RequestBody EmployeDTO employe) {
+        return mapper.toDTO(service.create(mapper.toEntity(employe)));
     }
 
     @Operation(summary = "Modifier un(e) employe")
@@ -50,9 +51,9 @@ public class EmployeController {
             @ApiResponse(responseCode = "404", description = "Employe introuvable")
             @ApiResponse(responseCode = "400", description = "Données invalides")
     @PutMapping("{id}")
-    public Employe update(@Parameter(description = "Identifiant") @PathVariable Long id,
-                         @RequestBody Employe employe) {
-        return service.update(id, employe);
+    public EmployeDTO update(@Parameter(description = "Identifiant") @PathVariable Long id,
+                            @RequestBody EmployeDTO employe) {
+        return mapper.toDTO(service.update(id, mapper.toEntity(employe)));
     }
 
     @Operation(summary = "Supprimer un(e) employe")

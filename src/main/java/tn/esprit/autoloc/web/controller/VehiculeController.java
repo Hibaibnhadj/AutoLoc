@@ -4,38 +4,39 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
+import tn.esprit.autoloc.web.dto.VehiculeDTO;
+import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 
 import java.util.List;
 
 @Tag(name = "Vehicules", description = "Gestion des vehicules")
-@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("vehicules")
 @RequiredArgsConstructor
 public class VehiculeController {
     private final IVehiculeService service;
+    private final VehiculeMapper mapper;
 
     @GetMapping
-    public List<Vehicule> findAll() {
-        return service.findAll();
+    public List<VehiculeDTO> findAll() {
+        return mapper.toDTOList(service.findAll());
     }
 
     @GetMapping("{id}")
-    public Vehicule findById(@PathVariable Long id) {
-        return service.findById(id);
+    public VehiculeDTO findById(@PathVariable Long id) {
+        return mapper.toDTO(service.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Vehicule create(@RequestBody Vehicule vehicule) {
-        return service.create(vehicule);
+    public VehiculeDTO create(@RequestBody VehiculeDTO vehicule) {
+        return mapper.toDTO(service.create(mapper.toEntity(vehicule)));
     }
 
     @PutMapping("{id}")
-    public Vehicule update(@PathVariable Long id, @RequestBody Vehicule vehicule) {
-        return service.update(id, vehicule);
+    public VehiculeDTO update(@PathVariable Long id, @RequestBody VehiculeDTO vehicule) {
+        return mapper.toDTO(service.update(id, mapper.toEntity(vehicule)));
     }
 
     @DeleteMapping("{id}")
@@ -45,19 +46,19 @@ public class VehiculeController {
     }
 
     @PutMapping("{id}/desaffecter")
-    public Vehicule disaffecte(@PathVariable Long id) {
-        return service.disaffecte(id);
+    public VehiculeDTO disaffecte(@PathVariable Long id) {
+        return mapper.toDTO(service.disaffecte(id));
     }
 
     @PutMapping("{idVehicule}/affecter/{idAgence}")
-    public Vehicule affecte(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
-        return service.affecte(idVehicule, idAgence);
+    public VehiculeDTO affecte(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
+        return mapper.toDTO(service.affecte(idVehicule, idAgence));
 
     }
 
     @PutMapping("{idVehicule}/equipements/{idEquipement}")
-    public Vehicule affecteEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
-        return service.affecteEquipement(idVehicule, idEquipement);
+    public VehiculeDTO affecteEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return mapper.toDTO(service.affecteEquipement(idVehicule, idEquipement));
     }
 
 }

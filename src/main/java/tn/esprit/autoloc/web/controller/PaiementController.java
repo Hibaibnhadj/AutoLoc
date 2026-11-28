@@ -10,31 +10,32 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import tn.esprit.autoloc.domain.Paiement;
 import tn.esprit.autoloc.service.IPaiementService;
+import tn.esprit.autoloc.web.dto.PaiementDTO;
+import tn.esprit.autoloc.web.mapper.PaiementMapper;
 
 import java.util.List;
 
 @Tag(name = "Paiements", description = "Gestion des paiements")
-@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("paiements")
 @RequiredArgsConstructor
 public class PaiementController {
     private final IPaiementService service;
+    private final PaiementMapper mapper;
 
     @Operation(summary = "Lister les paiements")
     @ApiResponse(responseCode = "200", description = "Liste des paiements")
     @GetMapping
-    public List<Paiement> findAll() {
-        return service.findAll();
+    public List<PaiementDTO> findAll() {
+        return mapper.toDTOList(service.findAll());
     }
 
     @Operation(summary = "Consulter un paiement")
             @ApiResponse(responseCode = "200", description = "Paiement trouvé")
             @ApiResponse(responseCode = "404", description = "Paiement introuvable")
     @GetMapping("{id}")
-    public Paiement findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
-        return service.findById(id);
+    public PaiementDTO findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
+        return mapper.toDTO(service.findById(id));
     }
 }
