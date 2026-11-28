@@ -22,6 +22,12 @@ class UtilsTest {
         assertFalse(Utils.isNotEmpty(null));
     }
 
+    @Test
+    @DisplayName("Considérer les espaces comme vides")
+    void isNotEmpty_spaces_returnsFalse() {
+        assertFalse(Utils.isNotEmpty("   "));
+    }
+
     @ParameterizedTest
     @DisplayName("Considérer les chaînes vides ou blanches comme vides")
     @ValueSource(strings = {"", " ", "   ", "\t"})
