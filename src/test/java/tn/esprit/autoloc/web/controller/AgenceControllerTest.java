@@ -22,6 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(AgenceController.class)
 class AgenceControllerTest {
+    private static final String APPLICATION_JSON = "application/json";
     @Autowired private MockMvc mvc;
     @MockBean private IAgenceService service;
     @MockBean(name = "simulationConsoleDecorator") private ISimulationService simulationService;
@@ -52,23 +53,23 @@ class AgenceControllerTest {
     }
 
     @Test void create_returnsCreatedDto() throws Exception {
-        mvc.perform(post("/agences").contentType("application/json").content("{\"nom\": \"AutoLoc\", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\", \"effectif\": 0}"))
+        mvc.perform(post("/agences").contentType(APPLICATION_JSON).content("{\"nom\": \"AutoLoc\", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\", \"effectif\": 0}"))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.nom").value("AutoLoc"));
     }
 
     @Test void create_invalidNom_returnsBadRequest() throws Exception {
-        mvc.perform(post("/agences").contentType("application/json").content("{\"nom\": \" \", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\"}"))
+        mvc.perform(post("/agences").contentType(APPLICATION_JSON).content("{\"nom\": \" \", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.fieldErrors.nom").value("Le nom de l'agence est obligatoire"));
     }
 
     @Test void update_returnsUpdatedDto() throws Exception {
-        mvc.perform(put("/agences/1").contentType("application/json").content("{\"nom\": \"AutoLoc\", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\", \"effectif\": 0}"))
+        mvc.perform(put("/agences/1").contentType(APPLICATION_JSON).content("{\"nom\": \"AutoLoc\", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\", \"effectif\": 0}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.nom").value("AutoLoc"));
     }
 
     @Test void update_invalidNom_returnsBadRequest() throws Exception {
-        mvc.perform(put("/agences/1").contentType("application/json").content("{\"nom\": \" \", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\"}"))
+        mvc.perform(put("/agences/1").contentType(APPLICATION_JSON).content("{\"nom\": \" \", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.fieldErrors.nom").value("Le nom de l'agence est obligatoire"));
     }
@@ -78,7 +79,7 @@ class AgenceControllerTest {
     }
 
     @Test void updateWithEmployes_returnsDto() throws Exception {
-        mvc.perform(put("/agences/1/employes").contentType("application/json").content("{\"nom\": \"AutoLoc\", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\", \"effectif\": 0}"))
+        mvc.perform(put("/agences/1/employes").contentType(APPLICATION_JSON).content("{\"nom\": \"AutoLoc\", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\", \"effectif\": 0}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.nom").value("AutoLoc"));
     }
 
