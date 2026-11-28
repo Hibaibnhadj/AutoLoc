@@ -53,14 +53,14 @@ class ReservationControllerTest {
 
     @Test
     void create_returnsCreatedDto() throws Exception {
-        mvc.perform(post("/reservations").contentType("application/json").content("{\"statut\":\"EN_ATTENTE\"}"))
+        mvc.perform(post("/reservations").contentType("application/json").content("{\"dateDebut\": \"2026-12-01\", \"dateFin\": \"2026-12-02\", \"statut\": \"EN_ATTENTE\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.statut").value("EN_ATTENTE"));
     }
 
     @Test
     void update_returnsUpdatedDto() throws Exception {
-        mvc.perform(put("/reservations/1").contentType("application/json").content("{\"statut\":\"EN_ATTENTE\"}"))
+        mvc.perform(put("/reservations/1").contentType("application/json").content("{\"dateDebut\": \"2026-12-01\", \"dateFin\": \"2026-12-02\", \"statut\": \"EN_ATTENTE\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.statut").value("EN_ATTENTE"));
     }

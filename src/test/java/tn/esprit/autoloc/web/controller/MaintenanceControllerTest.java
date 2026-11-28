@@ -53,14 +53,14 @@ class MaintenanceControllerTest {
 
     @Test
     void create_returnsCreatedDto() throws Exception {
-        mvc.perform(post("/maintenances").contentType("application/json").content("{\"description\":\"Vidange\"}"))
+        mvc.perform(post("/maintenances").contentType("application/json").content("{\"dateDebut\": \"2025-01-01\", \"dateFin\": \"2025-01-02\", \"description\": \"Vidange\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.description").value("Vidange"));
     }
 
     @Test
     void update_returnsUpdatedDto() throws Exception {
-        mvc.perform(put("/maintenances/1").contentType("application/json").content("{\"description\":\"Vidange\"}"))
+        mvc.perform(put("/maintenances/1").contentType("application/json").content("{\"dateDebut\": \"2025-01-01\", \"dateFin\": \"2025-01-02\", \"description\": \"Vidange\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.description").value("Vidange"));
     }

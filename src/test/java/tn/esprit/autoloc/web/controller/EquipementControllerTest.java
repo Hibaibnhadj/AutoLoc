@@ -53,14 +53,14 @@ class EquipementControllerTest {
 
     @Test
     void create_returnsCreatedDto() throws Exception {
-        mvc.perform(post("/equipements").contentType("application/json").content("{\"libelle\":\"GPS\"}"))
+        mvc.perform(post("/equipements").contentType("application/json").content("{\"libelle\": \"GPS\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.libelle").value("GPS"));
     }
 
     @Test
     void update_returnsUpdatedDto() throws Exception {
-        mvc.perform(put("/equipements/1").contentType("application/json").content("{\"libelle\":\"GPS\"}"))
+        mvc.perform(put("/equipements/1").contentType("application/json").content("{\"libelle\": \"GPS\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.libelle").value("GPS"));
     }

@@ -52,13 +52,25 @@ class AgenceControllerTest {
     }
 
     @Test void create_returnsCreatedDto() throws Exception {
-        mvc.perform(post("/agences").contentType("application/json").content("{\"nom\":\"AutoLoc\"}"))
+        mvc.perform(post("/agences").contentType("application/json").content("{\"nom\": \"AutoLoc\", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\", \"effectif\": 0}"))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.nom").value("AutoLoc"));
     }
 
+    @Test void create_invalidNom_returnsBadRequest() throws Exception {
+        mvc.perform(post("/agences").contentType("application/json").content("{\"nom\": \" \", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.nom").value("Le nom de l'agence est obligatoire"));
+    }
+
     @Test void update_returnsUpdatedDto() throws Exception {
-        mvc.perform(put("/agences/1").contentType("application/json").content("{\"nom\":\"AutoLoc\"}"))
+        mvc.perform(put("/agences/1").contentType("application/json").content("{\"nom\": \"AutoLoc\", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\", \"effectif\": 0}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.nom").value("AutoLoc"));
+    }
+
+    @Test void update_invalidNom_returnsBadRequest() throws Exception {
+        mvc.perform(put("/agences/1").contentType("application/json").content("{\"nom\": \" \", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.nom").value("Le nom de l'agence est obligatoire"));
     }
 
     @Test void deleteById_returnsNoContent() throws Exception {
@@ -66,7 +78,7 @@ class AgenceControllerTest {
     }
 
     @Test void updateWithEmployes_returnsDto() throws Exception {
-        mvc.perform(put("/agences/1/employes").contentType("application/json").content("{\"nom\":\"AutoLoc\"}"))
+        mvc.perform(put("/agences/1/employes").contentType("application/json").content("{\"nom\": \"AutoLoc\", \"ville\": \"Tunis\", \"adresse\": \"Rue 1\", \"telephone\": \"22123456\", \"effectif\": 0}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.nom").value("AutoLoc"));
     }
 

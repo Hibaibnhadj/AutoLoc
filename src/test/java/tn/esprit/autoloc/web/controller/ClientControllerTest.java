@@ -53,14 +53,14 @@ class ClientControllerTest {
 
     @Test
     void create_returnsCreatedDto() throws Exception {
-        mvc.perform(post("/clients").contentType("application/json").content("{\"email\":\"client@test.tn\"}"))
+        mvc.perform(post("/clients").contentType("application/json").content("{\"nom\": \"Ali\", \"prenom\": \"Ben\", \"email\": \"client@test.tn\", \"telephone\": \"22123456\", \"numPermis\": \"PERM1234\", \"dateInscription\": \"2025-01-01\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.email").value("client@test.tn"));
     }
 
     @Test
     void update_returnsUpdatedDto() throws Exception {
-        mvc.perform(put("/clients/1").contentType("application/json").content("{\"email\":\"client@test.tn\"}"))
+        mvc.perform(put("/clients/1").contentType("application/json").content("{\"nom\": \"Ali\", \"prenom\": \"Ben\", \"email\": \"client@test.tn\", \"telephone\": \"22123456\", \"numPermis\": \"PERM1234\", \"dateInscription\": \"2025-01-01\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.email").value("client@test.tn"));
     }

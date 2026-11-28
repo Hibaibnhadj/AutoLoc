@@ -53,14 +53,14 @@ class EmployeControllerTest {
 
     @Test
     void create_returnsCreatedDto() throws Exception {
-        mvc.perform(post("/employes").contentType("application/json").content("{\"nom\":\"Ali\"}"))
+        mvc.perform(post("/employes").contentType("application/json").content("{\"nom\": \"Ali\", \"prenom\": \"Ben\", \"role\": \"AGENT\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.nom").value("Ali"));
     }
 
     @Test
     void update_returnsUpdatedDto() throws Exception {
-        mvc.perform(put("/employes/1").contentType("application/json").content("{\"nom\":\"Ali\"}"))
+        mvc.perform(put("/employes/1").contentType("application/json").content("{\"nom\": \"Ali\", \"prenom\": \"Ben\", \"role\": \"AGENT\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.nom").value("Ali"));
     }

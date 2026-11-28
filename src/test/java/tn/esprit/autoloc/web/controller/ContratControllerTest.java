@@ -53,14 +53,14 @@ class ContratControllerTest {
 
     @Test
     void create_returnsCreatedDto() throws Exception {
-        mvc.perform(post("/contrats").contentType("application/json").content("{\"valide\":true}"))
+        mvc.perform(post("/contrats").contentType("application/json").content("{\"dateSignature\": \"2025-01-01\", \"montantTotal\": 100, \"valide\": true}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.valide").value(true));
     }
 
     @Test
     void update_returnsUpdatedDto() throws Exception {
-        mvc.perform(put("/contrats/1").contentType("application/json").content("{\"valide\":true}"))
+        mvc.perform(put("/contrats/1").contentType("application/json").content("{\"dateSignature\": \"2025-01-01\", \"montantTotal\": 100, \"valide\": true}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.valide").value(true));
     }

@@ -29,7 +29,7 @@ class VehiculeControllerTest {
     @BeforeEach
     void setUp() {
         dto.setIdVehicule(1L);
-        dto.setImmatriculation("123TU456");
+        dto.setImmatriculation("123 تونس 4567");
         when(service.findAll()).thenReturn(List.of(entity));
         when(mapper.toDTOList(anyList())).thenReturn(List.of(dto));
         when(service.findById(1L)).thenReturn(entity);
@@ -43,21 +43,33 @@ class VehiculeControllerTest {
     }
 
     @Test void findAll_returnsList() throws Exception {
-        mvc.perform(get("/vehicules")).andExpect(status().isOk()).andExpect(jsonPath("$[0].immatriculation").value("123TU456"));
+        mvc.perform(get("/vehicules")).andExpect(status().isOk()).andExpect(jsonPath("$[0].immatriculation").value("123 تونس 4567"));
     }
 
     @Test void findById_returnsDto() throws Exception {
-        mvc.perform(get("/vehicules/1")).andExpect(status().isOk()).andExpect(jsonPath("$.immatriculation").value("123TU456"));
+        mvc.perform(get("/vehicules/1")).andExpect(status().isOk()).andExpect(jsonPath("$.immatriculation").value("123 تونس 4567"));
     }
 
     @Test void create_returnsCreatedDto() throws Exception {
-        mvc.perform(post("/vehicules").contentType("application/json").content("{\"immatriculation\":\"123TU456\"}"))
-                .andExpect(status().isCreated()).andExpect(jsonPath("$.immatriculation").value("123TU456"));
+        mvc.perform(post("/vehicules").contentType("application/json").content("{\"immatriculation\": \"123 \u062a\u0648\u0646\u0633 4567\", \"marque\": \"Toyota\", \"modele\": \"Yaris\", \"categorie\": \"ECONOMIQUE\", \"tarifJournalier\": 100, \"statut\": \"DISPONIBLE\"}"))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.immatriculation").value("123 تونس 4567"));
+    }
+
+    @Test void create_invalidImmatriculation_returnsBadRequest() throws Exception {
+        mvc.perform(post("/vehicules").contentType("application/json").content("{\"immatriculation\": \"123TU456\", \"marque\": \"Toyota\", \"modele\": \"Yaris\", \"categorie\": \"ECONOMIQUE\", \"tarifJournalier\": 100, \"statut\": \"DISPONIBLE\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.immatriculation").value("L'immatriculation doit respecter le format tunisien (ex. 123 تونس 4567)"));
     }
 
     @Test void update_returnsUpdatedDto() throws Exception {
-        mvc.perform(put("/vehicules/1").contentType("application/json").content("{\"immatriculation\":\"123TU456\"}"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.immatriculation").value("123TU456"));
+        mvc.perform(put("/vehicules/1").contentType("application/json").content("{\"immatriculation\": \"123 \u062a\u0648\u0646\u0633 4567\", \"marque\": \"Toyota\", \"modele\": \"Yaris\", \"categorie\": \"ECONOMIQUE\", \"tarifJournalier\": 100, \"statut\": \"DISPONIBLE\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.immatriculation").value("123 تونس 4567"));
+    }
+
+    @Test void update_invalidImmatriculation_returnsBadRequest() throws Exception {
+        mvc.perform(put("/vehicules/1").contentType("application/json").content("{\"immatriculation\": \"123TU456\", \"marque\": \"Toyota\", \"modele\": \"Yaris\", \"categorie\": \"ECONOMIQUE\", \"tarifJournalier\": 100, \"statut\": \"DISPONIBLE\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.immatriculation").value("L'immatriculation doit respecter le format tunisien (ex. 123 تونس 4567)"));
     }
 
     @Test void deleteById_returnsNoContent() throws Exception { mvc.perform(delete("/vehicules/1")).andExpect(status().isNoContent()); }
