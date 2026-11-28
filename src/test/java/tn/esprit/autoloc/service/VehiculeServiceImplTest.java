@@ -4,6 +4,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import tn.esprit.autoloc.calcul.IOffreStrategy;
@@ -72,56 +74,33 @@ class VehiculeServiceImplTest {
         assertTrue(service.check(vehicule, true));
     }
 
-    @Test
-    @DisplayName("Refuser une immatriculation nulle")
-    void check_nullImmatriculation_returnsFalse() {
+    @ParameterizedTest
+    @DisplayName("Refuser une valeur nulle ou vide pour les champs obligatoires")
+    @CsvSource(value = {
+            "immatriculation,NULL",
+            "immatriculation,''",
+            "marque,NULL",
+            "marque,''",
+            "modele,NULL",
+            "modele,''"
+    }, nullValues = "NULL")
+    void check_nullOrEmptyRequiredField_returnsFalse(String field, String value) {
         Vehicule vehicule = validVehicule(null);
-        vehicule.setImmatriculation(null);
+        setStringField(vehicule, field, value);
 
         assertFalse(service.check(vehicule, true));
     }
 
-    @Test
-    @DisplayName("Refuser une immatriculation vide")
-    void check_emptyImmatriculation_returnsFalse() {
+    @ParameterizedTest
+    @DisplayName("Refuser les champs obligatoires composés d'espaces")
+    @CsvSource({
+            "immatriculation,' '",
+            "marque,' '",
+            "modele,' '"
+    })
+    void check_whitespaceRequiredField_returnsFalse(String field, String value) {
         Vehicule vehicule = validVehicule(null);
-        vehicule.setImmatriculation("");
-
-        assertFalse(service.check(vehicule, true));
-    }
-
-    @Test
-    @DisplayName("Refuser une marque nulle")
-    void check_nullMarque_returnsFalse() {
-        Vehicule vehicule = validVehicule(null);
-        vehicule.setMarque(null);
-
-        assertFalse(service.check(vehicule, true));
-    }
-
-    @Test
-    @DisplayName("Refuser une marque vide")
-    void check_emptyMarque_returnsFalse() {
-        Vehicule vehicule = validVehicule(null);
-        vehicule.setMarque("");
-
-        assertFalse(service.check(vehicule, true));
-    }
-
-    @Test
-    @DisplayName("Refuser un modèle nul")
-    void check_nullModele_returnsFalse() {
-        Vehicule vehicule = validVehicule(null);
-        vehicule.setModele(null);
-
-        assertFalse(service.check(vehicule, true));
-    }
-
-    @Test
-    @DisplayName("Refuser un modèle vide")
-    void check_emptyModele_returnsFalse() {
-        Vehicule vehicule = validVehicule(null);
-        vehicule.setModele("");
+        setStringField(vehicule, field, value);
 
         assertFalse(service.check(vehicule, true));
     }
@@ -158,7 +137,35 @@ class VehiculeServiceImplTest {
     }
 
     @Test
-    @DisplayName("Désaffecter un véhicule")
+    @DisplayName("Refuser une offre nulle")
+    void calculTarif_nullOffre_throwsNullPointerException() {
+        Vehicule vehicule = validVehicule(null);
+
+        assertThrows(NullPointerException.class, () -> service.calculTarif(vehicule, 3, null));
+    }
+
+    @Test
+    @DisplayName("Retourner zéro pour une durée nulle")
+    void calculTarif_zeroDays_returnsZero() {
+        Vehicule vehicule = validVehicule(null);
+
+        double total = service.calculTarif(vehicule, 0, VehiculeOffre.STANDARD);
+
+        assertEquals(0.0, total, 0.0001);
+    }
+
+    @Test
+    @DisplayName("Calculer un tarif négatif pour un nombre négatif de jours")
+    void calculTarif_negativeDays_returnsNegativeAmount() {
+        Vehicule vehicule = validVehicule(null);
+
+        double total = service.calculTarif(vehicule, -2, VehiculeOffre.STANDARD);
+
+        assertEquals(-200.0, total, 0.0001);
+    }
+
+    @Test
+    @DisplayName("Désaffecter un véhicule existant")
     void disaffecte_existingVehicule_clearsAgenceAndSaves() {
         Long id = 1L;
         Vehicule vehicule = validVehicule(id);
@@ -184,7 +191,15 @@ class VehiculeServiceImplTest {
     }
 
     @Test
-    @DisplayName("Affecter un véhicule à une agence")
+    @DisplayName("Traiter zéro comme identifiant de véhicule inconnu")
+    void disaffecte_zeroId_throwsResourceNotFoundException() {
+        when(vehiculeRepository.findById(0L)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> service.disaffecte(0L));
+    }
+
+    @Test
+    @DisplayName("Affecter un véhicule à une agence existante")
     void affecte_existingIds_assignsAgenceAndSaves() {
         Long vehiculeId = 1L;
         Long agenceId = 2L;
@@ -224,7 +239,17 @@ class VehiculeServiceImplTest {
     }
 
     @Test
-    @DisplayName("Associer un véhicule à un équipement")
+    @DisplayName("Traiter zéro comme identifiant d'agence inconnu")
+    void affecte_zeroAgenceId_throwsResourceNotFoundException() {
+        Vehicule vehicule = validVehicule(1L);
+        when(vehiculeRepository.findById(1L)).thenReturn(Optional.of(vehicule));
+        when(agenceRepository.findById(0L)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> service.affecte(1L, 0L));
+    }
+
+    @Test
+    @DisplayName("Associer un véhicule à un équipement existant")
     void affecteEquipement_existingIds_addsVehiculeAndSavesEquipement() {
         Long vehiculeId = 1L;
         Long equipementId = 2L;
@@ -242,7 +267,7 @@ class VehiculeServiceImplTest {
     }
 
     @Test
-    @DisplayName("Refuser un équipement inconnu")
+    @DisplayName("Refuser l'association à un équipement inconnu")
     void affecteEquipement_unknownEquipementId_throwsResourceNotFoundException() {
         Long vehiculeId = 1L;
         Long equipementId = 99L;
@@ -256,6 +281,24 @@ class VehiculeServiceImplTest {
     }
 
     @Test
+    @DisplayName("Refuser l'association d'un véhicule inconnu")
+    void affecteEquipement_unknownVehiculeId_throwsResourceNotFoundException() {
+        when(vehiculeRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> service.affecteEquipement(99L, 1L));
+        verify(equipementRepository, never()).findById(any());
+    }
+
+    @Test
+    @DisplayName("Traiter zéro comme identifiant d'équipement inconnu")
+    void affecteEquipement_zeroEquipementId_throwsResourceNotFoundException() {
+        when(vehiculeRepository.findById(1L)).thenReturn(Optional.of(validVehicule(1L)));
+        when(equipementRepository.findById(0L)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> service.affecteEquipement(1L, 0L));
+    }
+
+    @Test
     @DisplayName("Créer un véhicule valide")
     void create_validVehicule_savesVehicle() {
         Vehicule vehicule = validVehicule(null);
@@ -265,6 +308,32 @@ class VehiculeServiceImplTest {
 
         assertSame(vehicule, result);
         verify(vehiculeRepository).save(vehicule);
+    }
+
+    @Test
+    @DisplayName("Refuser la création d'un véhicule avec identifiant")
+    void create_existingId_throwsIllegalArgumentException() {
+        Vehicule vehicule = validVehicule(1L);
+
+        assertThrows(IllegalArgumentException.class, () -> service.create(vehicule));
+        verify(vehiculeRepository, never()).save(any(Vehicule.class));
+    }
+
+    @Test
+    @DisplayName("Refuser la création avec immatriculation vide")
+    void create_emptyImmatriculation_throwsIllegalArgumentException() {
+        Vehicule vehicule = validVehicule(null);
+        vehicule.setImmatriculation("");
+
+        assertThrows(IllegalArgumentException.class, () -> service.create(vehicule));
+    }
+
+    @Test
+    @DisplayName("Refuser zéro comme identifiant lors de la création")
+    void create_zeroId_throwsIllegalArgumentException() {
+        Vehicule vehicule = validVehicule(0L);
+
+        assertThrows(IllegalArgumentException.class, () -> service.create(vehicule));
     }
 
     @Test
@@ -291,6 +360,34 @@ class VehiculeServiceImplTest {
     }
 
     @Test
+    @DisplayName("Refuser la modification d'un véhicule inconnu")
+    void update_unknownId_throwsResourceNotFoundException() {
+        when(vehiculeRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class,
+                () -> service.update(99L, validVehicule(null)));
+    }
+
+    @Test
+    @DisplayName("Refuser une modification avec immatriculation vide")
+    void update_emptyImmatriculation_throwsIllegalArgumentException() {
+        Vehicule source = validVehicule(null);
+        source.setImmatriculation("");
+        when(vehiculeRepository.findById(1L)).thenReturn(Optional.of(validVehicule(1L)));
+
+        assertThrows(IllegalArgumentException.class, () -> service.update(1L, source));
+    }
+
+    @Test
+    @DisplayName("Traiter zéro comme identifiant de véhicule inconnu lors de la modification")
+    void update_zeroId_throwsResourceNotFoundException() {
+        when(vehiculeRepository.findById(0L)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class,
+                () -> service.update(0L, validVehicule(null)));
+    }
+
+    @Test
     @DisplayName("Trouver un véhicule par son identifiant")
     void findById_existingId_returnsVehicule() {
         Long id = 1L;
@@ -305,10 +402,17 @@ class VehiculeServiceImplTest {
     @Test
     @DisplayName("Refuser un identifiant de véhicule inconnu")
     void findById_unknownId_throwsResourceNotFoundException() {
-        Long id = 99L;
-        when(vehiculeRepository.findById(id)).thenReturn(Optional.empty());
+        when(vehiculeRepository.findById(99L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.findById(id));
+        assertThrows(ResourceNotFoundException.class, () -> service.findById(99L));
+    }
+
+    @Test
+    @DisplayName("Traiter zéro comme identifiant de véhicule inconnu")
+    void findById_zeroId_throwsResourceNotFoundException() {
+        when(vehiculeRepository.findById(0L)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> service.findById(0L));
     }
 
     @Test
@@ -323,6 +427,24 @@ class VehiculeServiceImplTest {
     }
 
     @Test
+    @DisplayName("Retourner une liste vide lorsqu'il n'y a aucun véhicule")
+    void findAll_noVehicules_returnsEmptyList() {
+        when(vehiculeRepository.findAll()).thenReturn(List.of());
+
+        List<Vehicule> result = service.findAll();
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    @DisplayName("Propager une erreur lors du chargement de tous les véhicules")
+    void findAll_repositoryFailure_throwsException() {
+        when(vehiculeRepository.findAll()).thenThrow(new IllegalStateException("repository failure"));
+
+        assertThrows(IllegalStateException.class, () -> service.findAll());
+    }
+
+    @Test
     @DisplayName("Supprimer un véhicule existant")
     void deleteById_existingId_deletesVehicule() {
         Long id = 1L;
@@ -331,6 +453,32 @@ class VehiculeServiceImplTest {
         service.deleteById(id);
 
         verify(vehiculeRepository).deleteById(id);
+    }
+
+    @Test
+    @DisplayName("Refuser la suppression d'un véhicule inconnu")
+    void deleteById_unknownId_throwsResourceNotFoundException() {
+        when(vehiculeRepository.existsById(99L)).thenReturn(false);
+
+        assertThrows(ResourceNotFoundException.class, () -> service.deleteById(99L));
+        verify(vehiculeRepository, never()).deleteById(any());
+    }
+
+    @Test
+    @DisplayName("Traiter zéro comme identifiant de véhicule inconnu lors de la suppression")
+    void deleteById_zeroId_throwsResourceNotFoundException() {
+        when(vehiculeRepository.existsById(0L)).thenReturn(false);
+
+        assertThrows(ResourceNotFoundException.class, () -> service.deleteById(0L));
+    }
+
+    private void setStringField(Vehicule vehicule, String field, String value) {
+        switch (field) {
+            case "immatriculation" -> vehicule.setImmatriculation(value);
+            case "marque" -> vehicule.setMarque(value);
+            case "modele" -> vehicule.setModele(value);
+            default -> throw new IllegalArgumentException("Champ inconnu: " + field);
+        }
     }
 
     private Vehicule validVehicule(Long id) {
