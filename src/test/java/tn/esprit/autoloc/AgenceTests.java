@@ -40,7 +40,7 @@ public class AgenceTests {
 
     @Autowired
     private IAgenceService agenceService;
-    private void addAgence(CrudRepository<Agence, Long> repository) {
+    private Agence addAgence(CrudRepository<Agence, Long> repository) {
 
         Agence agence = new Agence();
         agence.setAdresse("1 Rue Hedi");
@@ -73,7 +73,7 @@ public class AgenceTests {
         vehicules.add(v2);
         agence.setVehicules(vehicules);
 
-        repository.save(agence);
+        return repository.save(agence);
     }
 
     @Test
@@ -92,12 +92,18 @@ public class AgenceTests {
 
     @Test
     public void basicAddAgence() {
-        addAgence(basicAgenceRepository);
+        Agence saved = addAgence(basicAgenceRepository);
+
+        assertNotNull(saved);
+        assertNotNull(saved.getIdAgence());
     }
 
     @Test
     public void fullAddAgence() {
-        addAgence(fullAgenceRepository);
+        Agence saved = addAgence(fullAgenceRepository);
+
+        assertNotNull(saved);
+        assertNotNull(saved.getIdAgence());
     }
 
     private void loadAgence(CrudRepository<Agence, Long> repository, String repositoryType) {
@@ -149,11 +155,13 @@ public class AgenceTests {
     }
     @Test
     public void basicLoadAgence() {
+        assertNotNull(basicAgenceRepository.findAll());
         loadAgence(basicAgenceRepository, "basic (CrudRepository)");
     }
 
     @Test
     public void fullLoadAgence() {
+        assertNotNull(fullAgenceRepository.findAll());
         loadAgence(fullAgenceRepository, "full (JpaRepository)");
     }
     @Test
