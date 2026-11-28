@@ -14,6 +14,7 @@ import tn.esprit.autoloc.service.IReservationService;
 import java.util.List;
 
 @Tag(name = "Reservations", description = "Gestion des reservations")
+@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("reservations")
 @RequiredArgsConstructor

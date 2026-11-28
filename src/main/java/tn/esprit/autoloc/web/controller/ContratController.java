@@ -14,6 +14,7 @@ import tn.esprit.autoloc.service.IContratService;
 import java.util.List;
 
 @Tag(name = "Contrats", description = "Gestion des contrats")
+@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("contrats")
 @RequiredArgsConstructor

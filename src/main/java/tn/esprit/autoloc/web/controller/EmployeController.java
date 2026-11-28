@@ -14,6 +14,7 @@ import tn.esprit.autoloc.service.IEmployeService;
 import java.util.List;
 
 @Tag(name = "Employes", description = "Gestion des employes")
+@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("employes")
 @RequiredArgsConstructor

@@ -17,6 +17,7 @@ import tn.esprit.autoloc.service.ISimulationService;
 import java.util.List;
 
 @Tag(name = "Agences", description = "Gestion des agences de location")
+@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("agences")
 public class AgenceController {

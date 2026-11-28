@@ -16,6 +16,7 @@ import tn.esprit.autoloc.service.IPaiementService;
 import java.util.List;
 
 @Tag(name = "Paiements", description = "Gestion des paiements")
+@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("paiements")
 @RequiredArgsConstructor

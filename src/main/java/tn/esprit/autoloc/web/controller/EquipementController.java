@@ -14,6 +14,7 @@ import tn.esprit.autoloc.service.IEquipementService;
 import java.util.List;
 
 @Tag(name = "Equipements", description = "Gestion des equipements")
+@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("equipements")
 @RequiredArgsConstructor

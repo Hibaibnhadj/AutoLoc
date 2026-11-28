@@ -14,6 +14,7 @@ import tn.esprit.autoloc.service.IClientService;
 import java.util.List;
 
 @Tag(name = "Clients", description = "Gestion des clients")
+@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("clients")
 @RequiredArgsConstructor

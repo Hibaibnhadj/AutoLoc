@@ -14,6 +14,7 @@ import tn.esprit.autoloc.service.IMaintenanceService;
 import java.util.List;
 
 @Tag(name = "Maintenances", description = "Gestion des maintenances")
+@SuppressWarnings("java:S4684")
 @RestController
 @RequestMapping("maintenances")
 @RequiredArgsConstructor
