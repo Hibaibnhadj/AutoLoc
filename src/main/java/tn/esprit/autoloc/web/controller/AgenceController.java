@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.calcul.VehiculeOffre;
+import tn.esprit.autoloc.repository.dto.AgenceNbVehiculesDTO;
 import tn.esprit.autoloc.service.IAgenceService;
 import tn.esprit.autoloc.service.ISimulationService;
 import tn.esprit.autoloc.web.dto.AgenceDTO;
@@ -38,6 +39,27 @@ public class AgenceController {
     @GetMapping
     public List<AgenceDTO> findAll() {
         return agenceMapper.toDTOList(agenceService.findAll());
+    }
+
+    @Operation(summary = "Rechercher une agence par nom exact")
+    @ApiResponse(responseCode = "200", description = "Agence trouvée")
+    @ApiResponse(responseCode = "404", description = "Agence introuvable")
+    @ApiResponse(responseCode = "409", description = "Plusieurs agences portent ce nom")
+    @GetMapping("nom")
+    public AgenceDTO findByNom(@RequestParam String nom) {
+        return agenceMapper.toDTO(agenceService.findByNom(nom));
+    }
+
+    @Operation(summary = "Rechercher les agences par partie de l'adresse")
+    @GetMapping("adresse")
+    public List<AgenceDTO> findByAdresse(@RequestParam String adresse) {
+        return agenceMapper.toDTOList(agenceService.findByAdresse(adresse));
+    }
+
+    @Operation(summary = "Lister les agences avec leur nombre de véhicules")
+    @GetMapping("nb-vehicules")
+    public List<AgenceNbVehiculesDTO> findAgencesAvecNbVehicules() {
+        return agenceService.findAgencesAvecNbVehicules();
     }
 
     @Operation(summary = "Consulter une agence")

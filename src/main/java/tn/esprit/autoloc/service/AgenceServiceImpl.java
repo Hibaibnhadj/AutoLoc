@@ -8,9 +8,13 @@ import tn.esprit.autoloc.calcul.VehiculeOffre;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.exception.MultipleResultsException;
+import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IAgenceRepository;
+import tn.esprit.autoloc.repository.dto.AgenceNbVehiculesDTO;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Primary
@@ -20,12 +24,14 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long>
 
     private final IVehiculeService vehiculeService;
     private final IEmployeService employeService;
+    private final IAgenceRepository agenceRepository;
 
     public AgenceServiceImpl(IAgenceRepository repository, IVehiculeService vehiculeService,
                              IEmployeService employeService) {
         super(repository);
         this.vehiculeService = vehiculeService;
         this.employeService = employeService;
+        this.agenceRepository = repository;
     }
 
     @Override
@@ -67,6 +73,31 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long>
         }
         agence.setEffectif(nouveaux.size());
         return repository.save(agence);
+    }
+
+    // Step 4: 404 if no agence, 409 if several agences share this name
+    @Override
+    public Agence findByNom(String nom) {
+        List<Agence> agences = agenceRepository.findByNom(nom);
+        if (agences.isEmpty()) {
+            throw new ResourceNotFoundException("Agence", "nom", nom);
+        }
+        if (agences.size() > 1) {
+            throw new MultipleResultsException("Agence", "nom", nom, agences.size());
+        }
+        return agences.get(0);
+    }
+
+    // Step 6
+    @Override
+    public List<Agence> findByAdresse(String adresse) {
+        return agenceRepository.findByAdresseContainingIgnoreCase(adresse);
+    }
+
+    // Step 15
+    @Override
+    public List<AgenceNbVehiculesDTO> findAgencesAvecNbVehicules() {
+        return agenceRepository.findAgencesAvecNbVehicules();
     }
 
     @Override

@@ -1,0 +1,306 @@
+{
+  "info": {
+    "name": "AutoLoc - Chapitre 11 Keywords & JPQL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "I. Keywords",
+      "item": [
+        {
+          "name": "5a. Agence par nom - trouvée (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agences/nom?nom=AutoLoc Lac",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agences",
+                "nom"
+              ],
+              "query": [
+                {
+                  "key": "nom",
+                  "value": "AutoLoc Lac"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "5b. Agence par nom - introuvable (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agences/nom?nom=Inexistante",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agences",
+                "nom"
+              ],
+              "query": [
+                {
+                  "key": "nom",
+                  "value": "Inexistante"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "5c. Agence par nom - non unique (409)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agences/nom?nom=AutoLoc Centre",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agences",
+                "nom"
+              ],
+              "query": [
+                {
+                  "key": "nom",
+                  "value": "AutoLoc Centre"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "6. Agences par partie d'adresse",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agences/adresse?adresse=bourguiba",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agences",
+                "adresse"
+              ],
+              "query": [
+                {
+                  "key": "adresse",
+                  "value": "bourguiba"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "7. Véhicules tarif >= min (tri desc)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/tarif?min=90",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "tarif"
+              ],
+              "query": [
+                {
+                  "key": "min",
+                  "value": "90"
+                }
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "II. JPQL",
+      "item": [
+        {
+          "name": "10a. Véhicule par immatriculation - trouvé",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/immatriculation?valeur=123 TUN 4567",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "immatriculation"
+              ],
+              "query": [
+                {
+                  "key": "valeur",
+                  "value": "123 TUN 4567"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "10b. Véhicule par immatriculation - introuvable (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/immatriculation?valeur=999 TUN 9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "immatriculation"
+              ],
+              "query": [
+                {
+                  "key": "valeur",
+                  "value": "999 TUN 9999"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "11. Véhicules dont effectif agence >= min",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/effectif-agence?min=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "effectif-agence"
+              ],
+              "query": [
+                {
+                  "key": "min",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "12. Liste des marques",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/marques",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "marques"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "13. Véhicules tarif > moyenne (tri desc)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/tarif-superieur-moyenne",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "tarif-superieur-moyenne"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "15. Agences + nombre de véhicules",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agences/nb-vehicules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agences",
+                "nb-vehicules"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "16. Ajouter véhicule par défaut (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/defaut",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "defaut"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "17. Contrats de l'année en cours",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/contrats/annee-en-cours",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "contrats",
+                "annee-en-cours"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ]
+}

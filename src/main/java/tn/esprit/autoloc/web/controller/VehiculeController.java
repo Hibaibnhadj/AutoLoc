@@ -9,6 +9,7 @@ import tn.esprit.autoloc.service.IVehiculeService;
 import tn.esprit.autoloc.web.dto.VehiculeDTO;
 import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Tag(name = "Vehicules", description = "Gestion des vehicules")
@@ -22,6 +23,43 @@ public class VehiculeController {
     @GetMapping
     public List<VehiculeDTO> findAll() {
         return mapper.toDTOList(service.findAll());
+    }
+
+    // Step 7: GET /vehicules/tarif?min=100
+    @GetMapping("tarif")
+    public List<VehiculeDTO> findByTarifMin(@RequestParam BigDecimal min) {
+        return mapper.toDTOList(service.findByTarifMin(min));
+    }
+
+    // Step 10: GET /vehicules/immatriculation?valeur=123 TUN 4567
+    @GetMapping("immatriculation")
+    public VehiculeDTO findByImmatriculation(@RequestParam String valeur) {
+        return mapper.toDTO(service.findByImmatriculation(valeur));
+    }
+
+    // Step 11: GET /vehicules/effectif-agence?min=5
+    @GetMapping("effectif-agence")
+    public List<VehiculeDTO> findByEffectifAgenceMin(@RequestParam int min) {
+        return mapper.toDTOList(service.findByEffectifAgenceMin(min));
+    }
+
+    // Step 12: GET /vehicules/marques
+    @GetMapping("marques")
+    public List<String> findMarques() {
+        return service.findMarques();
+    }
+
+    // Step 13: GET /vehicules/tarif-superieur-moyenne
+    @GetMapping("tarif-superieur-moyenne")
+    public List<VehiculeDTO> findTarifSuperieurMoyenne() {
+        return mapper.toDTOList(service.findTarifSuperieurMoyenne());
+    }
+
+    // Step 16: POST /vehicules/defaut
+    @PostMapping("defaut")
+    @ResponseStatus(HttpStatus.CREATED)
+    public VehiculeDTO ajouterVehiculeParDefaut() {
+        return mapper.toDTO(service.ajouterVehiculeParDefaut());
     }
 
     @GetMapping("{id}")

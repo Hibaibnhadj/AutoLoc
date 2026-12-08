@@ -5,8 +5,10 @@ import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.Utils;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Employe;
+import tn.esprit.autoloc.exception.MultipleResultsException;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IAgenceRepository;
+import tn.esprit.autoloc.repository.dto.AgenceNbVehiculesDTO;
 
 import java.util.HashSet;
 import java.util.List;
@@ -87,5 +89,30 @@ public class BasicAgenceServiceImpl implements IAgenceService {
         }
         agence.setEffectif(nouveaux.size());
         return repository.save(agence);
+    }
+
+    // Step 4: 404 if no agence, 409 if several agences share this name
+    @Override
+    public Agence findByNom(String nom) {
+        List<Agence> agences = repository.findByNom(nom);
+        if (agences.isEmpty()) {
+            throw new ResourceNotFoundException("Agence", "nom", nom);
+        }
+        if (agences.size() > 1) {
+            throw new MultipleResultsException("Agence", "nom", nom, agences.size());
+        }
+        return agences.get(0);
+    }
+
+    // Step 6
+    @Override
+    public List<Agence> findByAdresse(String adresse) {
+        return repository.findByAdresseContainingIgnoreCase(adresse);
+    }
+
+    // Step 15
+    @Override
+    public List<AgenceNbVehiculesDTO> findAgencesAvecNbVehicules() {
+        return repository.findAgencesAvecNbVehicules();
     }
 }
