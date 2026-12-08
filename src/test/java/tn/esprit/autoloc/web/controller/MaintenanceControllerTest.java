@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.service.IMaintenanceService;
@@ -19,8 +19,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(MaintenanceController.class)
 class MaintenanceControllerTest {
     @Autowired private MockMvc mvc;
-    @MockBean private IMaintenanceService service;
-    @MockBean private MaintenanceMapper mapper;
+    @MockitoBean private IMaintenanceService service;
+    @MockitoBean private MaintenanceMapper mapper;
     private final Maintenance entity = new Maintenance();
     private final MaintenanceDTO dto = new MaintenanceDTO();
 

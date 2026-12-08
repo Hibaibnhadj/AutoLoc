@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
@@ -19,8 +19,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(ReservationController.class)
 class ReservationControllerTest {
     @Autowired private MockMvc mvc;
-    @MockBean private IReservationService service;
-    @MockBean private ReservationMapper mapper;
+    @MockitoBean private IReservationService service;
+    @MockitoBean private ReservationMapper mapper;
     private final Reservation entity = new Reservation();
     private final ReservationDTO dto = new ReservationDTO();
 

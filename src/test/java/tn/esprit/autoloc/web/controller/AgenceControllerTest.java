@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tn.esprit.autoloc.calcul.VehiculeOffre;
 import tn.esprit.autoloc.domain.Agence;
@@ -24,9 +24,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class AgenceControllerTest {
     private static final String APPLICATION_JSON = "application/json";
     @Autowired private MockMvc mvc;
-    @MockBean private IAgenceService service;
-    @MockBean(name = "simulationConsoleDecorator") private ISimulationService simulationService;
-    @MockBean private AgenceMapper mapper;
+    @MockitoBean private IAgenceService service;
+    @MockitoBean(name = "simulationConsoleDecorator") private ISimulationService simulationService;
+    @MockitoBean private AgenceMapper mapper;
     private final Agence entity = new Agence();
     private final AgenceDTO dto = new AgenceDTO();
 

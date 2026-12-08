@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.service.IContratService;
@@ -19,8 +19,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(ContratController.class)
 class ContratControllerTest {
     @Autowired private MockMvc mvc;
-    @MockBean private IContratService service;
-    @MockBean private ContratMapper mapper;
+    @MockitoBean private IContratService service;
+    @MockitoBean private ContratMapper mapper;
     private final Contrat entity = new Contrat();
     private final ContratDTO dto = new ContratDTO();
 

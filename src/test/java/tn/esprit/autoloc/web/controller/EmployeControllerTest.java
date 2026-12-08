@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.service.IEmployeService;
@@ -19,8 +19,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(EmployeController.class)
 class EmployeControllerTest {
     @Autowired private MockMvc mvc;
-    @MockBean private IEmployeService service;
-    @MockBean private EmployeMapper mapper;
+    @MockitoBean private IEmployeService service;
+    @MockitoBean private EmployeMapper mapper;
     private final Employe entity = new Employe();
     private final EmployeDTO dto = new EmployeDTO();
 
